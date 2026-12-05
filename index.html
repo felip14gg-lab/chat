@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Violet Call</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0713;--card:#150f24;--line:#2c2342;--mut:#9a8fb8;--v:#8b5cf6;--g:linear-gradient(135deg,#8b5cf6,#d946ef)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;height:100dvh;background:radial-gradient(900px 500px at 8% -10%,#3b1d7a66,transparent),radial-gradient(700px 500px at 100% 110%,#86198f44,transparent),var(--bg);color:#f5f1ff;font:14px/1.4 system-ui,"Segoe UI",Arial,sans-serif;overflow:hidden}
+button,input{font:inherit;color:inherit}
+button{border:1px solid var(--line);background:#20173a;border-radius:11px;padding:9px 13px;cursor:pointer;transition:.15s}
+button:hover{background:#2e2154}button:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:2px solid #c4b5fd;outline-offset:2px}
+.pri{background:var(--g)!important;border:0;font-weight:700}.pri:hover{filter:brightness(1.12)}
+.dng{background:#5b1d3a;border-color:#8a2c58}
+input{background:#0d0818;border:1px solid var(--line);border-radius:11px;padding:10px 12px;width:100%}
+input:focus{border-color:var(--v)}
+.muted{color:var(--mut)}
+.app{display:flex;height:100%}
+.side{width:330px;flex:none;background:#0f0a1acc;backdrop-filter:blur(12px);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:16px;gap:14px;min-height:0}
+.brand{font-weight:900;font-size:21px;letter-spacing:4px;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;width:max-content}
+.me{display:flex;gap:11px;align-items:center;padding:12px;border-radius:18px;background:linear-gradient(135deg,#2a1757,#1a1033);border:1px solid #3d2a73}
+.me .n{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.id{font:12px ui-monospace,Consolas,monospace;color:#c4b5fd;cursor:pointer}
+.av{position:relative;flex:none;border-radius:50%;display:grid;place-items:center;width:var(--s);height:var(--s);font-size:calc(var(--s)*.5)}
+.dot{position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;border-radius:50%;background:#52525b;border:2px solid #0f0a1a}.dot.on{background:#22c55e}
+.row2{display:flex;gap:8px}
+.tabs{display:flex;gap:6px}.tabs button{flex:1;padding:8px 4px;font-size:13px}.tabs .act{background:var(--g);border:0;font-weight:700}
+.badge{background:#ef4444;border-radius:99px;padding:0 6px;font-size:11px;margin-left:5px}
+.list{flex:1;overflow:auto;display:flex;flex-direction:column;gap:7px;min-height:0}
+.item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.item .t{flex:1;min-width:0}.item .t b,.item .t small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item small{color:var(--mut)}.item button{padding:7px 10px}
+.empty{color:var(--mut);text-align:center;padding:22px 8px}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.home{margin:auto;max-width:540px;text-align:center;padding:24px}
+.home h1{font-size:36px;line-height:1.15;margin:10px 0}.home p{color:var(--mut);line-height:1.6}
+.idcard{margin:24px auto;padding:22px;border-radius:22px;background:var(--card);border:1px solid #3d2a73;box-shadow:0 0 70px #8b5cf62a}
+.idcard .big{font:800 32px ui-monospace,Consolas,monospace;letter-spacing:5px;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;margin:6px 0 14px}
+.call{flex:1;display:flex;flex-direction:column;min-height:0}
+.grid{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));grid-auto-rows:minmax(200px,1fr);gap:12px;padding:14px;min-height:0;overflow:auto}
+.tile{position:relative;background:#06030c;border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer}
+.tile.big{grid-column:1/-1;grid-row:span 2}
+.tile video{width:100%;height:100%;object-fit:contain;background:#000;display:block}
+.tile .lb{position:absolute;left:10px;bottom:10px;background:#000b;padding:5px 10px;border-radius:8px;font-size:12px}
+.bar{display:flex;justify-content:center;gap:10px;padding:14px;flex-wrap:wrap;border-top:1px solid var(--line)}
+.bar .off{background:#5b1d3a}
+.ov{position:fixed;inset:0;background:#000a;backdrop-filter:blur(6px);display:grid;place-items:center;z-index:9;padding:16px}
+.modal{width:min(420px,100%);background:var(--card);border:1px solid #3d2a73;border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px;max-height:90dvh;overflow:auto}
+.modal h3{margin:0;font-size:18px}
+.emojis{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.emojis button{font-size:20px;padding:6px}.emojis .act{background:var(--g);border:0}
+.chk{display:flex;gap:10px;align-items:center;cursor:pointer}.chk input{width:auto}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#241848;border:1px solid #4c3a8a;padding:10px 16px;border-radius:12px;z-index:20;max-width:90vw}
+.ring{animation:p 1.2s infinite}@keyframes p{0%{box-shadow:0 0 0 0 #8b5cf6aa}100%{box-shadow:0 0 0 18px #8b5cf600}}
+@media(prefers-reduced-motion:reduce){.ring{animation:none}}
+@media(max-width:760px){.app{flex-direction:column}.side{width:100%;max-height:58dvh;border:0}body.incall .side{display:none}.tile.big{grid-row:auto}.home h1{font-size:28px}}
+</style>
+</head>
+<body>
+<div class="app">
+ <aside class="side">
+  <div class="brand">VIOLET CALL</div>
+  <div id="me"></div>
+  <div class="row2"><input id="fid" placeholder="ID do amigo (ex.: K7Q2XM)" maxlength="12"><button class="pri" id="addf">Adicionar</button></div>
+  <div class="tabs" id="tabs"></div>
+  <div class="list" id="list"></div>
+ </aside>
+ <main class="main">
+  <div class="home" id="home">
+   <div style="font-size:60px">✧</div>
+   <h1>Converse sem distância.</h1>
+   <p>Passe seu ID para um amigo, aceite o pedido dele e ligue com um clique. Para falar com várias pessoas, crie um grupo.</p>
+   <div class="idcard"><div class="muted">Seu ID</div><div class="big" id="myid">······</div><button id="cpid">Copiar ID</button></div>
+  </div>
+  <div class="call" id="callv" hidden>
+   <div class="grid" id="grid"></div>
+   <div class="bar">
+    <button id="mic">Silenciar</button>
+    <button id="cam">Desligar câmera</button>
+    <button id="scr">Compartilhar tela</button>
+    <button id="end" class="dng">Sair da chamada</button>
+   </div>
+  </div>
+ </main>
+</div>
+<script src="/socket.io/socket.io.js"></script>
+<script>
+(() => {
+ const $ = s => document.querySelector(s);
+ const h = (t, a = {}, ...c) => {
+  const e = document.createElement(t);
+  for (const k in a) k === "class" ? e.className = a[k] : k.startsWith("on") ? e[k] = a[k] : e.setAttribute(k, a[k]);
+  c.flat().forEach(x => x != null && x !== false && e.append(x));
+  return e;
+ };
+ const socket = io(), send = (ev, d) => socket.emit(ev, d);
+ const ICE = { iceServers: [{ urls: "stun:stun.l.google.com:19302" }] };
+ const EMOJIS = ["🦄","😎","🦊","🐼","🐙","👾","🚀","🌙","🔥","🍀","🎧","🐱"];
+ let S = { me: null, friends: [], requests: [], groups: [] }, tab = "friends";
+ let call = null, local = null, screen = null, mic = true, cam = true, incoming = null, selfTile = null;
+
+ // ---------- utilidades ----------
+ let tt;
+ function toast(m){ document.querySelector(".toast")?.remove(); const e = h("div", { class: "toast" }, m); document.body.append(e); clearTimeout(tt); tt = setTimeout(() => e.remove(), 3500); }
+ async function copy(t){ try { await navigator.clipboard.writeText(t); toast("Copiado: " + t); } catch { toast("Seu ID: " + t); } }
+ const hue = id => [...id].reduce((a, c) => a * 31 + c.charCodeAt(0), 7) % 360;
+ const av = (u, s = 42, dot = true) => h("div", { class: "av", style: `--s:${s}px;background:linear-gradient(135deg,hsl(${hue(u.id)} 70% 48%),hsl(${(hue(u.id) + 50) % 360} 70% 32%))` }, u.avatar || "🙂", dot && h("span", { class: "dot" + (u.online ? " on" : "") }));
+ const btn = (t, f, title, cls = "") => h("button", { onclick: f, title, "aria-label": title, class: cls }, t);
+ function modal(...c){ const o = h("div", { class: "ov", onclick: e => e.target === o && o.remove() }, h("div", { class: "modal" }, ...c)); document.body.append(o); return o; }
+
+ // ---------- barra lateral ----------
+ const item = (a, title, sub, ...btns) => h("div", { class: "item" }, a, h("div", { class: "t" }, h("b", {}, title), h("small", {}, sub)), btns);
+ function renderSide(){
+  const m = S.me; if (!m) return;
+  $("#me").replaceChildren(h("div", { class: "me" }, av(m, 48, false),
+   h("div", { style: "flex:1;min-width:0" }, h("div", { class: "n" }, m.name), h("div", { class: "id", title: "Copiar ID", onclick: () => copy(m.id) }, "#" + m.id)),
+   btn("✎", profile, "Editar perfil")));
+  $("#myid").textContent = m.id;
+  const T = [["friends", "Amigos"], ["requests", "Pedidos", S.requests.length], ["groups", "Grupos"]];
+  $("#tabs").replaceChildren(...T.map(([k, l, n]) => h("button", { class: tab === k ? "act" : "", onclick: () => { tab = k; renderSide(); } }, l, n ? h("span", { class: "badge" }, n) : null)));
+  const L = $("#list"); let rows = [];
+  if (tab === "friends") {
+   rows = [...S.friends].sort((a, b) => b.online - a.online).map(f =>
+    item(av(f), f.name, (f.online ? "Online" : "Offline") + (f.bio ? " · " + f.bio : ""),
+     btn("📞", () => startCall("user", f.id), "Ligar para " + f.name),
+     btn("✕", () => confirm("Remover " + f.name + " dos amigos?") && send("friend-remove", { id: f.id }), "Remover amigo")));
+   if (!rows.length) rows = [h("div", { class: "empty" }, "Nenhum amigo ainda. Digite o ID de alguém acima e toque em Adicionar.")];
+  } else if (tab === "requests") {
+   rows = S.requests.map(f => item(av(f, 42, false), f.name, "#" + f.id,
+    btn("✓", () => send("friend-accept", { id: f.id }), "Aceitar", "pri"),
+    btn("✕", () => send("friend-decline", { id: f.id }), "Recusar")));
+   if (!rows.length) rows = [h("div", { class: "empty" }, "Nenhum pedido de amizade.")];
+  } else {
+   rows = [h("button", { class: "pri", onclick: newGroup }, "+ Criar grupo"),
+    ...S.groups.map(g => item(av({ id: g.id, avatar: "👥" }, 42, false), g.name, g.members.map(x => x.name).join(", "),
+     btn("📞", () => startCall("group", g.id), "Ligar para o grupo"),
+     btn("✕", () => confirm("Sair do grupo " + g.name + "?") && send("group-leave", { id: g.id }), "Sair do grupo")))];
+   if (!S.groups.length) rows.push(h("div", { class: "empty" }, "Crie um grupo com seus amigos para chamadas de até 6 pessoas."));
+  }
+  L.replaceChildren(...rows);
+ }
+
+ function profile(){
+  let em = S.me.avatar;
+  const n = h("input", { value: S.me.name, maxlength: 24, "aria-label": "Nome" });
+  const b = h("input", { value: S.me.bio || "", maxlength: 80, placeholder: "Sua bio (opcional)", "aria-label": "Bio" });
+  const grid = h("div", { class: "emojis" });
+  const draw = () => grid.replaceChildren(...EMOJIS.map(e => h("button", { class: e === em ? "act" : "", onclick: () => { em = e; draw(); } }, e)));
+  draw();
+  const o = modal(h("h3", {}, "Seu perfil"), grid, n, b,
+   h("div", { class: "id", onclick: () => copy(S.me.id) }, "Seu ID: #" + S.me.id + " (toque para copiar)"),
+   h("button", { class: "pri", onclick: () => { send("profile", { name: n.value, bio: b.value, avatar: em }); o.remove(); } }, "Salvar perfil"));
+ }
+
+ function newGroup(){
+  const n = h("input", { placeholder: "Nome do grupo", maxlength: 24 }), sel = new Set();
+  const o = modal(h("h3", {}, "Criar grupo"), n, h("div", { class: "muted" }, "Escolha até 5 amigos:"),
+   ...(S.friends.length ? S.friends.map(f => h("label", { class: "chk" },
+     h("input", { type: "checkbox", onchange: e => e.target.checked ? sel.add(f.id) : sel.delete(f.id) }), av(f, 30), f.name))
+    : [h("div", { class: "empty" }, "Adicione amigos primeiro.")]),
+   h("button", { class: "pri", onclick: () => {
+     if (!n.value.trim() || !sel.size) return toast("Dê um nome ao grupo e escolha ao menos um amigo.");
+     if (sel.size > 5) return toast("Máximo de 5 amigos por grupo.");
+     send("group-create", { name: n.value, members: [...sel] }); o.remove(); } }, "Criar grupo"));
+ }
+
+ $("#addf").onclick = () => { const v = $("#fid").value.trim(); if (!v) return toast("Digite o ID do amigo."); send("friend-add", { id: v }); $("#fid").value = ""; };
+ $("#fid").onkeydown = e => e.key === "Enter" && $("#addf").click();
+ $("#cpid").onclick = () => copy(S.me.id);
+
+ // ---------- chamadas ----------
+ function startCall(type, id){ if (call) return toast("Você já está em uma chamada."); send("call-start", { type, id }); }
+
+ async function media(){
+  if (local) return;
+  try { local = await navigator.mediaDevices.getUserMedia({ audio: true, video: true }); }
+  catch { local = await navigator.mediaDevices.getUserMedia({ audio: true }); toast("Câmera indisponível: entrando só com áudio."); }
+  mic = cam = true;
+ }
+
+ function tile(sid, name, muted){
+  const v = h("video", { autoplay: "", playsinline: "" }); v.muted = !!muted;
+  const t = h("div", { class: "tile", title: "Toque para ampliar", onclick: () => t.classList.toggle("big") }, v, h("span", { class: "lb" }, name));
+  $("#grid").append(t);
+  return { t, v };
+ }
+
+ async function enterCall(callId){
+  try { await media(); } catch { return toast("Não foi possível acessar o microfone. Verifique as permissões do navegador."); }
+  call = { id: callId, peers: new Map() };
+  document.body.classList.add("incall");
+  $("#home").hidden = true; $("#callv").hidden = false; $("#grid").replaceChildren();
+  selfTile = tile("me", "Você", true); selfTile.v.srcObject = local;
+  $("#mic").textContent = "Silenciar"; $("#mic").classList.remove("off");
+  $("#cam").textContent = "Desligar câmera"; $("#cam").classList.remove("off");
+  $("#cam").disabled = !local.getVideoTracks().length;
+  $("#scr").disabled = !navigator.mediaDevices.getDisplayMedia;
+  $("#scr").textContent = "Compartilhar tela";
+  send("call-join", callId);
+ }
+
+ async function peer(sid, user, init){
+  const pc = new RTCPeerConnection(ICE), stream = new MediaStream(), tl = tile(sid, user.name);
+  tl.v.srcObject = stream;
+  local.getAudioTracks().forEach(t => pc.addTrack(t, local));
+  const vt = screen ? screen.getVideoTracks()[0] : local.getVideoTracks()[0];
+  pc.vs = vt ? pc.addTrack(vt, screen || local) : pc.addTransceiver("video").sender;
+  pc.ontrack = e => { stream.addTrack(e.track); tl.v.play().catch(() => {}); };
+  pc.onicecandidate = e => e.candidate && send("signal", { to: sid, signal: { candidate: e.candidate } });
+  call.peers.set(sid, { pc, tile: tl.t });
+  if (init) {
+   await pc.setLocalDescription(await pc.createOffer());
+   send("signal", { to: sid, signal: { description: pc.localDescription } });
+  }
+ }
+
+ function dropPeer(sid){
+  const p = call?.peers.get(sid); if (!p) return;
+  p.pc.close(); p.tile.remove(); call.peers.delete(sid);
+ }
+
+ function endCall(notify){
+  if (notify && call) send("call-leave");
+  call?.peers.forEach((_, sid) => dropPeer(sid));
+  screen?.getTracks().forEach(t => t.stop()); screen = null;
+  local?.getTracks().forEach(t => t.stop()); local = null;
+  call = null;
+  document.body.classList.remove("incall");
+  $("#callv").hidden = true; $("#home").hidden = false;
+ }
+
+ socket.on("call-created", ({ callId }) => enterCall(callId));
+ socket.on("call-peers", list => list.forEach(p => peer(p.sid, p.user, true)));
+ socket.on("peer-joined", ({ sid, user }) => call && peer(sid, user, false));
+ socket.on("peer-left", ({ sid }) => dropPeer(sid));
+ socket.on("call-error", m => { toast(m); endCall(false); });
+ socket.on("signal", async ({ from, signal }) => {
+  const p = call?.peers.get(from); if (!p) return;
+  try {
+   if (signal.description) {
+    await p.pc.setRemoteDescription(signal.description);
+    if (signal.description.type === "offer") {
+     await p.pc.setLocalDescription(await p.pc.createAnswer());
+     send("signal", { to: from, signal: { description: p.pc.localDescription } });
+    }
+   } else if (signal.candidate) await p.pc.addIceCandidate(signal.candidate);
+  } catch { toast("Falha ao conectar com um participante."); }
+ });
+
+ // ---------- controles ----------
+ $("#mic").onclick = () => {
+  mic = !mic; local.getAudioTracks().forEach(t => t.enabled = mic);
+  $("#mic").textContent = mic ? "Silenciar" : "Ativar microfone"; $("#mic").classList.toggle("off", !mic);
+ };
+ $("#cam").onclick = () => {
+  cam = !cam; local.getVideoTracks().forEach(t => t.enabled = cam);
+  $("#cam").textContent = cam ? "Desligar câmera" : "Ligar câmera"; $("#cam").classList.toggle("off", !cam);
+ };
+ const setVideo = t => call.peers.forEach(p => p.pc.vs.replaceTrack(t).catch(() => {}));
+ async function toggleScreen(){
+  if (screen) return stopScreen();
+  try { screen = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: false }); }
+  catch { return toast("Compartilhamento cancelado."); }
+  const t = screen.getVideoTracks()[0];
+  setVideo(t); t.onended = stopScreen;
+  selfTile.v.srcObject = screen; selfTile.t.classList.add("big");
+  $("#scr").textContent = "Parar compartilhamento"; $("#scr").classList.add("pri");
+ }
+ function stopScreen(){
+  if (!screen) return;
+  screen.getTracks().forEach(t => t.stop()); screen = null;
+  if (!call) return;
+  setVideo(local.getVideoTracks()[0] || null);
+  selfTile.v.srcObject = local; selfTile.t.classList.remove("big");
+  $("#scr").textContent = "Compartilhar tela"; $("#scr").classList.remove("pri");
+ }
+ $("#scr").onclick = toggleScreen;
+ $("#end").onclick = () => endCall(true);
+
+ // ---------- chamada recebida ----------
+ function closeIncoming(){ incoming?.el.remove(); incoming = null; }
+ socket.on("incoming", ({ callId, from, label }) => {
+  if (call || incoming) return;
+  const el = modal(h("div", { style: "display:grid;place-items:center;gap:10px;text-align:center" },
+   h("div", { class: "ring", style: "border-radius:50%" }, av(from, 84, false)),
+   h("h3", {}, from.name),
+   h("div", { class: "muted" }, label ? "está chamando o grupo " + label : "está te ligando")),
+   h("div", { class: "row2" },
+    h("button", { class: "pri", style: "flex:1", onclick: () => { closeIncoming(); enterCall(callId); } }, "Atender"),
+    h("button", { class: "dng", style: "flex:1", onclick: closeIncoming }, "Recusar")));
+  incoming = { id: callId, el };
+ });
+ socket.on("call-ended", ({ callId }) => incoming?.id === callId && closeIncoming());
+
+ // ---------- conexão ----------
+ const store = { get: () => { try { return localStorage.getItem("vc-token"); } catch { return null; } }, set: t => { try { localStorage.setItem("vc-token", t); } catch {} } };
+ socket.on("connect", () => send("auth", { token: store.get() }));
+ socket.on("auth-ok", ({ token }) => store.set(token));
+ socket.on("disconnect", () => { if (call) { endCall(false); toast("Conexão perdida. Entre na chamada novamente."); } });
+ socket.on("state", s => { S = s; renderSide(); });
+ socket.on("toast", toast);
+ window.addEventListener("beforeunload", () => call && send("call-leave"));
+})();
+</script>
+</body>
+</html>

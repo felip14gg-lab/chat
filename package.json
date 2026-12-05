@@ -1,0 +1,13 @@
+{
+  "name": "violet-call",
+  "version": "1.0.0",
+  "description": "Protótipo de chamadas de voz, vídeo e compartilhamento de tela",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  }
+}
